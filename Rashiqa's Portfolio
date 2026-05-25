@@ -1,0 +1,782 @@
+coding woi
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rashiqa's Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================
+           🎨 CSS VARIABLES (Ultra Bright, Clear & High Contrast)
+           ============================================ */
+        :root {
+            --primary: #FF4D6D;        /* Intense, bright cherry red for main highlights */
+            --primary-dark: #C9184A;   /* Deep crimson for interactive states */
+            --bg: #FFF0F3;             /* Ultra light, crisp cream-blush background */
+            --bg-card: linear-gradient(135deg, #FFE5EC 0%, #FFC2D1 100%); /* Colorful, eye-catching pastel gradient */
+            --text: #590D22;           /* Deep dark cherry maroon text (super sharp and clear) */
+            --text-muted: #800F2F;     /* Highly legible mid-tone dark red for sub-details */
+            --border: #FF85A1;         /* Darker, punchier pink borders for maximum contrast */
+            --radius: 24px;            /* Chunky, modern rounded corners */
+            --shadow: 0 15px 35px rgba(201, 24, 74, 0.2);
+        }
+
+        /* ============================================
+           🌟 RESET & BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-weight: 700; /* Force bold structure globally */
+        }
+
+        body {
+            font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            
+            /* 🍒 Highly Visible Cherry Background Pattern 🍒 */
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='50%25' y='50%25' font-size='26' text-anchor='middle' dominant-baseline='middle' opacity='0.55'%3E🍒%3C/text%3E%3C/svg%3E");
+            
+            /* 🌀 Fast & Distinct Kinetic Movement for the Background Pattern 🌀 */
+            animation: moveBackground 8s linear infinite;
+            
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           🎬 WELCOME INTRO SCREEN (Bouncing Otter 🦦)
+           ============================================ */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: radial-gradient(circle, #FFF0F3 0%, #FFCCD5 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.6s;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        #intro-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .intro-content {
+            max-width: 600px;
+        }
+
+        .intro-otter {
+            font-size: 6rem;
+            display: inline-block;
+            animation: otterPlay 1.8s infinite ease-in-out;
+            margin-bottom: 1.5rem;
+        }
+
+        .intro-content h1 {
+            font-size: 3.5rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .intro-content p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .intro-btn {
+            font-size: 1.2rem;
+            padding: 1.2rem 3.5rem;
+            background: var(--primary);
+            color: #FFFFFF;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+            animation: pulseGlow 2s infinite;
+        }
+
+        /* ============================================
+           🧭 NAVIGATION BAR
+           ============================================ */
+        nav {
+            background: rgba(255, 240, 243, 0.95);
+            border-bottom: 3px solid var(--border);
+            padding: 1.2rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        nav .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        nav .logo:hover {
+            transform: scale(1.05);
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 8px;
+        }
+
+        nav .nav-links a:hover {
+            color: #FFFFFF;
+            background: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* ============================================
+           🦸 HERO SECTION
+           ============================================ */
+        .hero {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            min-height: 85vh;
+        }
+
+        .hero-text h1 {
+            font-size: 3.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .hero-text h1 .highlight {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.8rem;
+            font-weight: 700;
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            color: var(--text);
+            max-width: 550px;
+            margin-bottom: 2.5rem;
+            background: var(--bg-card); 
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 3px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--primary);
+            color: #FFFFFF; 
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-weight: 800;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.25);
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 12px 25px rgba(201, 24, 74, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 3px solid var(--primary);
+            color: var(--primary);
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        /* 🎀 High-Response Interactive Avatar 🎀 */
+        .hero-avatar {
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #FF85A1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 15px 45px rgba(255, 77, 109, 0.35);
+            border: 6px solid #FFFFFF;
+            overflow: hidden; 
+            animation: complexFloat 5s ease-in-out infinite; /* Dynamic multi-axis floating */
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hero-avatar:hover {
+            transform: scale(1.08) rotate(3deg);
+        }
+
+        .hero-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+        }
+
+        /* ============================================
+           📋 SECTIONS & CARD LAYOUTS
+           ============================================ */
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4.5rem 2.5rem;
+            background: rgba(255, 255, 255, 0.85); 
+            border-radius: var(--radius);
+            margin-bottom: 3.5rem;
+            border: 3px solid var(--border);
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        section.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section h2 {
+            font-size: 2.4rem;
+            margin-bottom: 2.2rem;
+            color: var(--text);
+            position: relative;
+            display: inline-block;
+            font-weight: 800;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 75%;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 2.5rem;
+            align-items: flex-start;
+        }
+
+        .about-text {
+            flex: 1;
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            border: 3px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .about-text p {
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .stat {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 1rem 2rem;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            transition: transform 0.3s;
+        }
+        
+        .stat:hover {
+            transform: scale(1.05);
+        }
+
+        .stat .number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .stat .label {
+            color: var(--text);
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        /* Responsive Grid Configuration */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 950px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 🎀 Eye-Catching Colorful Cards 🎀 */
+        .project-card {
+            background: var(--bg-card);
+            border: 3px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02) rotate(0.5deg);
+            box-shadow: 0 25px 45px rgba(255, 77, 109, 0.35);
+            border-color: var(--primary-dark);
+        }
+
+        .project-card h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+            font-weight: 800;
+            font-size: 1.5rem;
+            border-bottom: 3px solid rgba(255, 77, 109, 0.2);
+            padding-bottom: 0.6rem;
+        }
+
+        .card-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card-list li {
+            color: var(--text);
+            font-size: 1.1rem;
+            font-weight: 700;
+            position: relative;
+            padding-left: 2rem;
+            line-height: 1.5;
+        }
+
+        /* Bullet icons twist when hovering over the card */
+        .card-list li::before {
+            content: "🌸";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 1.1rem;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+        }
+
+        .project-card:hover .card-list li::before {
+            transform: scale(1.25) rotate(25deg);
+        }
+
+        .date-badge {
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 0.85rem;
+            background: var(--primary-dark);
+            padding: 0.2rem 0.6rem;
+            border-radius: 8px;
+            margin-left: 0.4rem;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            border: 3px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--text);
+            text-decoration: none;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            transition: all 0.3s ease;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .contact-link:hover {
+            border-color: var(--primary-dark);
+            color: #FFFFFF;
+            background: var(--primary-dark);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(201, 24, 74, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            color: var(--text);
+            border-top: 3px solid var(--border);
+            margin-top: 5rem;
+            background: var(--bg-card);
+        }
+
+        /* ============================================
+           🌀 DYNAMIC KEYFRAME ANIMATIONS
+           ============================================ */
+        /* Sped-up, distinctly visible scrolling for the cherry background pattern */
+        @keyframes moveBackground {
+            from { background-position: 0 0; }
+            to { background-position: 80px 80px; }
+        }
+
+        @keyframes otterPlay {
+            0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+            40% { transform: translateY(-25px) scale(1.08) rotate(8deg); }
+            70% { transform: translateY(0) scale(0.95) rotate(-4deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4); transform: scale(1); }
+            50% { box-shadow: 0 15px 35px rgba(255, 77, 109, 0.7); transform: scale(1.03); }
+        }
+
+        @keyframes complexFloat {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            33% { transform: translateY(-15px) translateX(5px) rotate(1.5deg); }
+            66% { transform: translateY(-5px) translateX(-5px) rotate(-1deg); }
+        }
+
+        /* ============================================
+           📱 RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 3rem 1.5rem;
+                min-height: auto;
+            }
+
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+
+            .intro-content h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero-text p {
+                max-width: 100%;
+            }
+
+            .hero-avatar {
+                width: 200px;
+                height: 200px;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-stats {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            nav .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #FFFFFF;
+                flex-direction: column;
+                padding: 1.5rem 2rem;
+                border-bottom: 3px solid var(--border);
+                gap: 1rem;
+                box-shadow: var(--shadow);
+            }
+
+            nav .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen">
+        <div class="intro-content">
+            <span class="intro-otter">🦦</span>
+            <h1>Welcome to Rashiqa's Official Website</h1>
+            <p>Step inside to explore my journey as a student & archery athlete</p>
+            <button class="btn intro-btn" onclick="enterSite()">Explore ✨</button>
+        </div>
+    </div>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">✨ Rashiqa's Official Website
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#journey">Journey</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero revealed"> 
+        <div class="hero-text">
+            <h1>Hi, I'm <span class="highlight">Rashiqa👋🏻</span></h1>
+            <p class="subtitle">10th Grade High School Student & Archery Athlete</p>
+            <p>
+                Bringing the discipline of an archery athlete to everything I do, from my studies in high school to reaching my personal targets and goals.
+            </p>
+            <div>
+                <a href="#journey" class="btn">View My Profile</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+        </div>
+        
+        <div class="hero-avatar">
+            <img src="https://raw.githubusercontent.com/rakha2403-cloud/project/refs/heads/main/WhatsApp%20Image%202026-05-25%20at%2019.45.47.jpeg" alt="Rashiqa Profile Picture">
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>
+                    I'm 15 years old and my birthday is on 17th June 2010. I've been actively competing as an archery athlete since 2023! I enjoy travelling to beaches since I was a kid. My favourite food is pasta and I love to drink coffee. 
+                </p>
+                <p>
+                    When I'm not studying or practicing at the archery range, you can find me leading student council projects, organizing science competitions, or diving into new coding adventures.
+                </p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <div class="number" id="projectCount">0</div>
+                        <div class="label">Profile Cards</div>
+                    </div>
+                    <div class="stat">
+                        <div class="number">3+</div>
+                        <div class="label">Years in Archery</div>
+                    </div>
+                    <div class="stat">
+                        <div class="number">∞</div>
+                        <div class="label">Curiosity</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="journey">
+        <h2>My Journey & Highlights</h2>
+        <div class="projects-grid" id="projectsGrid">
+
+            <div class="project-card">
+                <h3>🎓 Educational Background</h3>
+                <ul class="card-list">
+                    <li><strong>Senior High School:</strong> SMA Wardaya <span class="date-badge">(2025 - Now)</span></li>
+                    <li><strong>Junior High School:</strong> SMPIT Almaka <span class="date-badge">(2022 - 2025)</span></li>
+                    <li><strong>Elementary School:</strong> Ananda Islamic School <span class="date-badge">(2016 - 2022)</span></li>
+                    <li><strong>Kindergarten:</strong> Global Montessori School <span class="date-badge">(2013 - 2016)</span></li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <h3>🏆 Achievements</h3>
+                <ul class="card-list">
+                    <li>3rd Winner Barebow 50 Meters Total Qualification Women’s Team at Invitasi Pelajar Panahan Pelajar DKI Jakarta, Jakarta Series Open <span class="date-badge">(2025)</span></li>
+                    <li>4th Place Barebow Open 25 Meters Women’s Team at Grand Triumph International Indoor Archery Championship <span class="date-badge">(2024)</span></li>
+                    <li>1st Winner Barebow 15 Meters Women’s at Blu Speed Lemigas Archery Competition <span class="date-badge">(2024)</span></li>
+                    <li>1st Winner Barebow 10 Meters Women’s at Darul Athfal Archery Competition <span class="date-badge">(2024)</span></li>
+                    <li>3rd Champion of Merry Riana Public Speaking Competition <span class="date-badge">(2023)</span></li>
+                    <li>Gold Medalist of English & Language Competition <span class="date-badge">(2023)</span></li>
+                    <li>1st Runner Up of SEMPOA SIP Jabotabek Online Qualification <span class="date-badge">(2022)</span></li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <h3>💼 Experiences</h3>
+                <ul class="card-list">
+                    <li>Head of Science and Technology Division of SMA Wardaya’s Student Council <span class="date-badge">(Now)</span></li>
+                    <li>Chief Organizer of SMA Wardaya’s Math & Science Competition <span class="date-badge">(Now)</span></li>
+                    <li>Vice Leader & Tutor of Wardaya Mengajar <span class="date-badge">(Now)</span></li>
+                    <li>MC of SMPIT Almaka’s Language Month Competition <span class="date-badge">(2024)</span></li>
+                    <li>Vice President of SMPIT Almaka’s Student Council <span class="date-badge">(2023 - 2024)</span></li>
+                    <li>Vice Leader of SMPIT Almaka’s Project Exhibition Week <span class="date-badge">(2023)</span></li>
+                    <li>Project Leader of a SMPIT Almaka’s Community Service Program <span class="date-badge">(2023)</span></li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <h3>✨ Hobbies & Interests</h3>
+                <ul class="card-list">
+                    <li><strong>Archery:</strong> Finding focus and hitting targets.</li>
+                    <li><strong>Cooking:</strong> Testing new flavors and recipes.</li>
+                    <li><strong>Reading Books:</strong> Exploring stories and expanding perspectives.</li>
+                    <li><strong>Watching Movies:</strong> Unwinding with great cinema.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get In Touch With Me</h2>
+        <div class="contact-links">
+            <a href="tel:+6281234567890" class="contact-link">
+                📞 Call Me
+            </a>
+            <a href="https://github.com/yourusername" target="_blank" class="contact-link">
+                💻 GitHub
+            </a>
+            <a href="https://www.instagram.com/shiiqaa_?igsh=MXQwamZjbDZ3MWNzdA%3D%3D&utm_source=qr" target="_blank" class="contact-link">
+                📸 Instagram
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© <span id="currentYear">2026</span> Rashiqa — Built with 🦦 and vanilla code</p>
+    </footer>
+
+    <script>
+        // Dismiss splash screen
+        function enterSite() {
+            const intro = document.getElementById('intro-screen');
+            intro.classList.add('hidden');
+            revealSections();
+        }
+
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const projectCount = document.querySelectorAll('.project-card').length;
+        document.getElementById('projectCount').textContent = projectCount;
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll reveal logic
+        const sections = document.querySelectorAll('section:not(.hero)');
+        
+        function revealSections() {
+            const triggerBottom = window.innerHeight * 0.88;
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                if (sectionTop < triggerBottom) {
+                    section.classList.add('revealed');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealSections);
+    </script>
+</body>
+</html>
